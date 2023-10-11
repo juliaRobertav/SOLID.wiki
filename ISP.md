@@ -1,105 +1,40 @@
 ISP
+
 Interface Segregation Principle
+
 Princípio da Segregação da Interface — Uma classe não deve ser forçada a implementar interfaces e métodos que não irão utilizar.
 ​
+
 Esse princípio basicamente diz que é melhor criar interfaces mais específicas ao invés de termos uma única interface genérica.
 ​
+
 Quando você aplica o princípio de herança, fazendo uma classe herdar da outra, sua classe filha é obrigada a implementar os métodos da classe pai e como você já deve estar imaginando, isso vai contra os princípios do SOLID, pois não é nada interessante que uma classe implementa métodos que não é útil para ela.
+
 Com o princípio de segregação de interface, é possível implementar somente o que importa para as nossas classes.
 ​
-Exemplo
+
+**Exemplo**
+
+
+![farmacia](https://lh5.googleusercontent.com/g8HNT64eocXBJWdowsdcZmYqTGRKdyd5FfDc2mZ6iK_Ad33_I9vB09MERLEPbF4fTw2Cs82qOmUKeQRDX0nt0BDUxgcXVFd9nC-sHQ3UJiboNPRkYYI7C7o-Px5hz3TZCNwXdjAQ)
 ​
+
 
     Exemplos de Código
 
 ​
-Exemplo Boa Prática:
+* Exemplo Boa Prática:
 
-`// Interfaces segregadas para dispositivos eletrônicos
-interface LigarDesligar {
-    void ligar();
-    void desligar();
-}
+![oque fazer](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid7.png)
 
-interface Recarregavel {
-    void carregar();
-    void descarregar();
-}
 
-// Implementação para um smartphone
-class Smartphone implements LigarDesligar, Recarregavel {
-    @Override
-    public void ligar() {
-        // Lógica para ligar o smartphone
-    }
+* Permitindo isolar os comportamentos das aves de maneira correta:
 
-    @Override
-    public void desligar() {
-        // Lógica para desligar o smartphone
-    }
 
-    @Override
-    public void carregar() {
-        // Lógica para carregar o smartphone
-    }
+* Exemplo de Má Prática:
 
-    @Override
-    public void descarregar() {
-        // Lógica para descarregar o smartphone
-    }
-}
 
-public class Main {
-    public static void main(String[] args) {
-        Smartphone smartphone = new Smartphone();
-        smartphone.ligar();
-        smartphone.carregar();
-    }
-}
-`
+![nao fazer](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid6.png)
 
-As interfaces foram segregadas em LigarDesligar e Recarregavel, tornando a implementação mais flexível e seguindo o ISP. Cada classe pode implementar apenas as interfaces relevantes para suas necessidades, evitando a implementação de métodos não utilizados. Isso torna o código mais claro e mais adaptável a mudanças futuras.
 
-Exemplo de Má Prática:
-
-`// Interface geral para dispositivos eletrônicos
-interface DispositivoEletronico {
-    void ligar();
-    void desligar();
-    void carregar();
-    void descarregar();
-}
-
-// Implementação para um smartphone
-class Smartphone implements DispositivoEletronico {
-    @Override
-    public void ligar() {
-        // Lógica para ligar o smartphone
-    }
-
-    @Override
-    public void desligar() {
-        // Lógica para desligar o smartphone
-    }
-
-    @Override
-    public void carregar() {
-        // Lógica para carregar o smartphone
-    }
-
-    @Override
-    public void descarregar() {
-        // Lógica para descarregar o smartphone
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Smartphone smartphone = new Smartphone();
-        smartphone.ligar();
-        smartphone.carregar();
-    }
-}
-`
-
-Neste exemplo, a interface DispositivoEletronico contém métodos que são irrelevantes para um Smartphone, como carregar e descarregar. Isso força a classe Smartphone a implementar métodos que não fazem sentido para ele, violando o ISP.
+* Fica evidente como atribuímos comportamentos genéricos para todas as demais classes. A Classe Pinguim, por exemplo, acabou sendo forçada a ter o método “setAltitude”, situação que não deveria acontecer pois os pinguins não voam.
