@@ -26,4 +26,4 @@ Na prática, todas as classes filhas (que foram implementadas através de uma he
 
 * Por que esse princípio é necessário? Atendendo a esse princípio, você garante que a classe derivada seja usada de forma transparente onde a classe base é vista. Assim, todo código que depende da classe base poderá usar qualquer uma das derivadas em tempo de execução mesmo sem saber da existência delas.
 
-Portanto, com esse princípio em mente atente-se a sua hierarquia de classes e faça bom uso do polimorfismo.
+* Portanto, com esse princípio em mente atente-se a sua hierarquia de classes e faça bom uso do polimorfismo.
