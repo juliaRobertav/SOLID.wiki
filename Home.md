@@ -1,4 +1,4 @@
-[Link para GitBooks com melhores explicações](https://julinha.gitbook.io/s.o.l.i.d/)
+[Link para GitBooks com melhores explicações](https://julinha.gitbook.io/solid/)
 
 
 SOLID
