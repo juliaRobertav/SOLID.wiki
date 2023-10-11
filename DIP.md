@@ -1,110 +1,46 @@
 DIP
+
 Dependency Inversion Principle
+
 Dependa de abstrações e não de implementações
 ​
 ​
+
 “Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender da abstração.”
 ​
+
 “Abstrações não devem depender de detalhes. Os detalhes devem depender das abstrações.”
 ​
+
 A ideia é que isolemos nossa classe atrás de um limite formado pelas abstrações que dela dependem. Se os detalhes por trás dessas abstrações mudarem, nossa classe ainda continuará segura. Isso ajuda a manter o acoplamento baixo, além de tornar nosso projeto mais fácil de ser alterado, permitindo testar coisas isoladamente.
-Exemplo
+
+
+**Exemplo**
+
+![casa](https://lh5.googleusercontent.com/Ii6PaO2List-tpCcEumTskL-RYglFWQ_gUb-MTAZUnxZ_ivkMu3RIgOeiBhsjLRj47rvLz8y-1UYp3wLhPdY0YQNOKDtbPnvXxQWSmQWo6i2XrGRXNTQ1rcHtgJ7GKTTA6EEoXJH)
+
 
     Exemplos de código
 
 ​
-Exemplo Boa Prática:
-
-`// Abstração para lâmpada
-interface Lampada {
-    void ligar();
-    void desligar();
-}
-
-// Implementação de uma lâmpada
-class Luminaria implements Lampada {
-    @Override
-    public void ligar() {
-        System.out.println("Luminária ligada.");
-    }
-
-    @Override
-    public void desligar() {
-        System.out.println("Luminária desligada.");
-    }
-}
-
-// Classe Interruptor
-class Interruptor {
-    private Lampada lampada;
-
-    public Interruptor(Lampada lampada) {
-        this.lampada = lampada;
-    }
-
-    public void ligarLuz() {
-        lampada.ligar();
-    }
-
-    public void desligarLuz() {
-        lampada.desligar();
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Lampada luminaria = new Luminaria();
-        Interruptor interruptor = new Interruptor(luminaria);
-
-        interruptor.ligarLuz();
-        interruptor.desligarLuz();
-    }
-}
-`
-
-A classe Interruptor depende da abstração Lampada para controlar a lâmpada. O Princípio da Inversão de Dependência (DIP) é seguido, pois a classe de alto nível (Interruptor) não depende diretamente da classe de baixo nível (Luminaria). Isso torna o código flexível e permite a troca de diferentes implementações de lâmpada sem modificar o Interruptor
+* Exemplo Má Prática:
 
 
-Exemplo Má Prática:
-
-`// Classe para uma lâmpada
-class Luminaria {
-    public void ligar() {
-        System.out.println("Luminária ligada.");
-    }
-
-    public void desligar() {
-        System.out.println("Luminária desligada.");
-    }
-}
-
-// Classe Interruptor dependendo diretamente da implementação concreta da lâmpada
-class Interruptor {
-    private Luminaria luminaria;
-
-    public Interruptor(Luminaria luminaria) {
-        this.luminaria = luminaria;
-    }
-
-    public void ligarLuz() {
-        luminaria.ligar();
-    }
-
-    public void desligarLuz() {
-        luminaria.desligar();
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Luminaria luminaria = new Luminaria();
-        Interruptor interruptor = new Interruptor(luminaria);
-
-        interruptor.ligarLuz();
-        interruptor.desligarLuz();
-    }
-}
-`
+![nao fazer](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid8.png)
 
 
-Neste exemplo, a classe Interruptor depende diretamente da implementação concreta da lâmpada Luminaria, o que não segue o Princípio da Inversão de Dependência (DIP). Qualquer mudança na implementação da lâmpada pode exigir a modificação da classe Interruptor, tornando o código menos flexível e mais difícil de manter.
+
+* A classe Carro depende da classe Engine
+* O código irá funcionar, mas e se quisermos adicionar outro tipo de motor, digamos um motor a diesel? Isso exigirá a refatoração da classe Carro
+
+
+* Exemplo Boa Prática:
+
+
+![fazer](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid9.png)
+
+
+![fazer](https://community.revelo.com.br/content/images/2022/10/solid10.png)
+
+
+* Agora podemos conectar qualquer tipo de Engine que implemente a interface Engine à classe carro
