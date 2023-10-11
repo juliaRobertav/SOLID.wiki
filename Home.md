@@ -16,7 +16,7 @@ Os 5 princípios da POO
 São princípios e boas práticas que visam melhorar a arquitetura e design de um projeto, além de ter como intuito facilitar a manutenção e compreensão, ajudando a escrever códigos mais limpos, separando responsabilidades, e estimulando o reaproveitamento do código.
 ​
 
-* ### Referências:
+Referências:
 
 [pratica](https://blog.casadodesenvolvedor.com.br/solid-na-pratica/)
 
