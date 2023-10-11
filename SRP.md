@@ -1,8 +1,10 @@
 SRP
 Single Responsibility Principle
 ​
+
 Princípio da Responsabilidade Única
 ​
+
 Uma classe deve ter um, e somente um, motivo para mudar.
 ​
 Deve ter apenas um objetivo, ou seja, ela deve possuir apenas uma função ou funções similares.
