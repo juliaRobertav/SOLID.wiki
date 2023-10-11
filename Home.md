@@ -1,3 +1,6 @@
+[Link para GitBooks com melhores explicações](https://julinha.gitbook.io/s.o.l.i.d/)
+
+
 SOLID
 Princípios e Exemplos
 O que é SOLID
