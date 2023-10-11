@@ -1,4 +1,5 @@
 SRP
+
 Single Responsibility Principle
 ​
 
@@ -11,7 +12,8 @@ Deve ter apenas um objetivo, ou seja, ela deve possuir apenas uma função ou fu
 Esse princípio não se aplica apenas a classes, mas também a métodos e funções.
 ​
 
-    Exemplo - Show
+
+![Exemplo - Show](https://lh5.googleusercontent.com/bnOKpj0r26LtSHptFQuRZ668LJy7phqB6n5EBwSp2dg-o2GZvOuV2Sh9RSG8pORJcdHcoHxEKNh5geDOMgnfq3cRNQY1OkO46f2hHRJZBEk8xBuOCrogVIoVXNWIKhqSX_X-Wtj4)
 
 Em um show, as responsabilidades são compartilhadas com um objetivo, nesse caso, produzir música de qualidade.
 ​
@@ -23,69 +25,7 @@ O princípio da responsabilidade única é justamente esse, fazer com que uma ú
 
     Exemplo de boa prática:
 
-`// Classe para representar um usuário
-public class Usuario {
-    private String nome;
-    private String email;
-    private String senha;
-
-    public Usuario(String nome, String email, String senha) {
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-}
-
-// Classe para mostrar detalhes do usuário
-public class UsuarioDetalhes {
-    public void mostrarDetalhes(Usuario usuario) {
-        System.out.println("Nome: " + usuario.getNome());
-        System.out.println("Email: " + usuario.getEmail());
-    }
-}
-
-// Classe para validar o usuário
-public class UsuarioValidador {
-    public boolean validarUsuario(Usuario usuario) {
-        // Lógica de validação, por exemplo, verificar se o email é válido
-        return usuario.getEmail().contains("@");
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        // Cria um novo usuário
-        Usuario novoUsuario = new Usuario("Alice", "alice@example.com", "senha123");
-
-        // Exibe os detalhes do usuário usando UsuarioDetalhes
-        UsuarioDetalhes usuarioDetalhes = new UsuarioDetalhes();
-        usuarioDetalhes.mostrarDetalhes(novoUsuario);
-
-        // Valida o usuário usando UsuarioValidador
-        UsuarioValidador usuarioValidador = new UsuarioValidador();
-        boolean valido = usuarioValidador.validarUsuario(novoUsuario);
-
-        if (valido) {
-            System.out.println("Usuário válido.");
-        } else {
-            System.out.println("Usuário inválido.");
-        }
-    }
-}
-`
-​
+![Boa Prática](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid2.png)
 
     Cada classe tem uma única responsabilidade claramente definida.
 
@@ -93,56 +33,6 @@ public class Main {
 
     Exemplo de má prática:
 
-`public class Usuario {
-    private String nome;
-    private String email;
-    private String senha;
+![Má prática](https://community.revelo.com.br/content/images/size/w1000/2022/10/solid1.png)
 
-    public Usuario(String nome, String email, String senha) {
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void mostrarDetalhes() {
-        System.out.println("Nome: " + nome);
-        System.out.println("Email: " + email);
-    }
-
-    public boolean validarUsuario() {
-        // Lógica de validação, por exemplo, verificar se o email é válido
-        return email.contains("@");
-    }
-
-    public static void main(String[] args) {
-        // Cria um novo usuário
-        Usuario novoUsuario = new Usuario("Alice", "alice@example.com", "senha123");
-
-        // Exibe os detalhes do usuário
-        novoUsuario.mostrarDetalhes();
-
-        // Valida o usuário
-        boolean valido = novoUsuario.validarUsuario();
-
-        if (valido) {
-            System.out.println("Usuário válido.");
-        } else {
-            System.out.println("Usuário inválido.");
-        }
-    }
-}
-`
-
-* A classe Usuario tem mais de uma responsabilidade, caso ocorra um problema com algum método, pode dificultar na manutenção e funcionalidade do código, além de que segundo o  SRP, uma classe deve ter apenas uma única razão para mudar.
+* Aqui temos lógica de autenticação do usuário e lógica de validação de cargo misturados.  Vamos supor que ocorra um problema com o método “temCargo”, não só os usuários não vão conseguir realizar o login no sistema, mas todas as funções relacionadas a esse método deixarão de funcionar, assim como o método “usuarioValido”.
