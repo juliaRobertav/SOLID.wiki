@@ -21,67 +21,68 @@ O princípio da responsabilidade única é justamente esse, fazer com que uma ú
 
     Exemplo de boa prática:
 
-`// Classe para representar um usuário`
-`public class Usuario {`
-    `private String nome;`
-    `private String email;`
-    `private String senha;`
-`​`
-    `public Usuario(String nome, String email, String senha) {`
-        `this.nome = nome;`
-        `this.email = email;`
-        `this.senha = senha;`
-    `}`
-`​`
-    `public String getNome() {`
-        `return nome;`
-    `}`
-`​`
-    `public String getEmail() {`
-        `return email;`
-    `}`
-`​`
-    `public String getSenha() {`
-        `return senha;`
-    `}`
-`}`
-`​`
-`// Classe para mostrar detalhes do usuário`
-`public class UsuarioDetalhes {`
-    `public void mostrarDetalhes(Usuario usuario) {`
-        `System.out.println("Nome: " + usuario.getNome());`
-        `System.out.println("Email: " + usuario.getEmail());`
-    `}`
-`}`
-`​`
-`// Classe para validar o usuário`
-`public class UsuarioValidador {`
-    `public boolean validarUsuario(Usuario usuario) {`
-        `// Lógica de validação, por exemplo, verificar se o email é válido`
-        `return usuario.getEmail().contains("@");`
-    `}`
-`}`
-`​`
-`public class Main {`
-    `public static void main(String[] args) {`
-        `// Cria um novo usuário`
-        `Usuario novoUsuario = new Usuario("Alice", "alice@example.com", "senha123");`
-`​`
-        `// Exibe os detalhes do usuário usando UsuarioDetalhes`
-        `UsuarioDetalhes usuarioDetalhes = new UsuarioDetalhes();`
-        `usuarioDetalhes.mostrarDetalhes(novoUsuario);`
-`​`
-        `// Valida o usuário usando UsuarioValidador`
-        `UsuarioValidador usuarioValidador = new UsuarioValidador();`
-        `boolean valido = usuarioValidador.validarUsuario(novoUsuario);`
-`​`
-        `if (valido) {`
-            `System.out.println("Usuário válido.");`
-        `} else {`
-            `System.out.println("Usuário inválido.");`
-        `}`
-    `}`
-`}`
+`// Classe para representar um usuário
+public class Usuario {
+    private String nome;
+    private String email;
+    private String senha;
+
+    public Usuario(String nome, String email, String senha) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+}
+
+// Classe para mostrar detalhes do usuário
+public class UsuarioDetalhes {
+    public void mostrarDetalhes(Usuario usuario) {
+        System.out.println("Nome: " + usuario.getNome());
+        System.out.println("Email: " + usuario.getEmail());
+    }
+}
+
+// Classe para validar o usuário
+public class UsuarioValidador {
+    public boolean validarUsuario(Usuario usuario) {
+        // Lógica de validação, por exemplo, verificar se o email é válido
+        return usuario.getEmail().contains("@");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Cria um novo usuário
+        Usuario novoUsuario = new Usuario("Alice", "alice@example.com", "senha123");
+
+        // Exibe os detalhes do usuário usando UsuarioDetalhes
+        UsuarioDetalhes usuarioDetalhes = new UsuarioDetalhes();
+        usuarioDetalhes.mostrarDetalhes(novoUsuario);
+
+        // Valida o usuário usando UsuarioValidador
+        UsuarioValidador usuarioValidador = new UsuarioValidador();
+        boolean valido = usuarioValidador.validarUsuario(novoUsuario);
+
+        if (valido) {
+            System.out.println("Usuário válido.");
+        } else {
+            System.out.println("Usuário inválido.");
+        }
+    }
+}
+`
 ​
 
     Cada classe tem uma única responsabilidade claramente definida.
